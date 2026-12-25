@@ -24,7 +24,6 @@ const projectCards = Array.from(projects.children);
 const serviceSelect = inline.querySelector('select');
 
 document.documentElement.classList.add('js');
-document.querySelector('.number [data-phone]').textContent = WA_PHONE;
 function setContact(selector, value, href) {
   const field = document.querySelector('.contact ' + selector);
   field.textContent = value;
