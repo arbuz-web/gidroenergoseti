@@ -82,7 +82,7 @@ document.addEventListener('focusin', event => {
 
 function reveal(element, delay = 0) {
   if (reducedMotion.matches || !element.animate) return;
-  element.animate([
+  return element.animate([
     { opacity: 0, transform: 'translateY(12px)' },
     { opacity: 1, transform: 'translateY(0)' }
   ], { duration: 360, delay, easing: 'ease-out', fill: 'backwards' });
@@ -419,26 +419,65 @@ function initDiagrams() {
   });
 }
 
+// При скрытии адресной строки меняется только высота окна. Сохраняем
+// выбранный при загрузке размер до поворота телефона или смены ширины.
+let layoutWidth;
+function syncPhoneLayout() {
+  const root = document.documentElement;
+  const width = root.clientWidth;
+  if (width === layoutWidth) return;
+  layoutWidth = width;
+  const compact = width <= 520 && window.matchMedia('(max-height: 730px)').matches;
+  root.classList.toggle('compact-screen', compact);
+  if (compact) root.style.setProperty('--compact-photo', root.clientHeight / 4 + 'px');
+  else root.style.removeProperty('--compact-photo');
+}
+syncPhoneLayout();
+window.addEventListener('resize', syncPhoneLayout, { passive: true });
+const phoneLayout = window.matchMedia('(max-width: 759px), (max-width: 1050px) and (pointer: coarse)');
+if (phoneLayout.matches) {
+  document.querySelectorAll('img[loading="lazy"]').forEach(image => image.loading = 'eager');
+}
+
 initSlider();
 initContactMenu();
 initDiagrams();
 
 
-// Обычная разметка остаётся видимой без наблюдателя и при отключённой анимации.
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
+// Не запускаем появление секций на телефонах, включая альбомную ориентацию.
+// Наблюдатели слайдера и схем ГНБ работают независимо.
+if ('IntersectionObserver' in window) {
+  const pending = new Set(document.querySelectorAll('main > section:not(.hero) h2, .cards article, .benefits article, .equipment article, .steps li, .about-media, .team, .questions, .request#inline-request'));
+  const running = new Set();
   const observer = new IntersectionObserver(entries => {
+    if (phoneLayout.matches || reducedMotion.matches) return;
     const sequence = new Map();
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const item = entry.target;
       observer.unobserve(item);
+      pending.delete(item);
       const group = item.parentElement;
       const index = sequence.get(group) || 0;
       sequence.set(group, index + 1);
-      reveal(item, Math.min(index, 4) * 65);
+      const animation = reveal(item, Math.min(index, 4) * 65);
+      if (animation) {
+        running.add(animation);
+        animation.onfinish = animation.oncancel = () => running.delete(animation);
+      }
     }
   }, { rootMargin: '0px 0px -24px' });
-  document.querySelectorAll('main > section:not(.hero) h2, .cards article, .benefits article, .equipment article, .steps li, .about-media, .team, .questions, .request#inline-request').forEach(item => observer.observe(item));
+  function syncScrollMotion() {
+    if (!phoneLayout.matches && !reducedMotion.matches) {
+      pending.forEach(item => observer.observe(item));
+    } else {
+      observer.disconnect();
+      running.forEach(animation => animation.cancel());
+    }
+  }
+  phoneLayout.addEventListener('change', syncScrollMotion);
+  reducedMotion.addEventListener('change', syncScrollMotion);
+  syncScrollMotion();
 }
 
 // Сохраняем нативную работу details. При изменении высоты плавно сдвигаем следующие строки.
