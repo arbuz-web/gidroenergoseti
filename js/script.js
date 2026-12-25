@@ -101,6 +101,7 @@ function addFilter(label) {
       card.hidden = label !== 'Все' && card.dataset.category !== label;
       if (!card.hidden) reveal(card, count++ * 65);
     });
+    projectCards.forEach(card => card.classList.toggle('solo', count === 1 && !card.hidden));
     document.querySelector('#category-status').textContent = 'Категория «' + label + '». Показано проектов — ' + count + '.';
   });
   filters.append(button);
@@ -123,7 +124,7 @@ projectCards.forEach(card => {
     title.id = 'project-title';
     title.textContent = card.querySelector('h3').textContent;
     body.replaceChildren(title, card.querySelector('.media').cloneNode(true));
-    card.querySelectorAll('p').forEach(p => body.append(p.cloneNode(true)));
+    card.querySelectorAll('dl, p').forEach(p => body.append(p.cloneNode(true)));
     projectDialog.showModal();
     projectDialog.scrollTop = 0;
   });
@@ -173,6 +174,7 @@ document.querySelectorAll('[data-request]').forEach(link => {
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     event.preventDefault();
+    if (link.closest('.quick')) document.querySelector('.quick-toggle').focus();
     showApplication();
   });
 });
@@ -240,6 +242,188 @@ function prepareForm(container, id) {
 prepareForm(inline, 'inline');
 prepareForm(popup, 'modal');
 
+function initSlider() {
+  const hero = document.querySelector('.hero');
+  const slides = [...hero.querySelectorAll('.intro')];
+  const photos = hero.querySelectorAll('.backdrops img');
+  const indicators = [...hero.querySelectorAll('.indicators button')];
+  const toggle = hero.querySelector('.autoplay');
+  const jump = hero.querySelector('.jump');
+  const labels = ['Наши услуги', 'Вся техника', 'Все проекты', 'О компании'];
+  const duration = 8000;
+  let index = 0;
+  let running = !reducedMotion.matches;
+  let visible = true;
+  let timer;
+  let progress;
+  let started;
+  let elapsed = 0;
+
+  // Один таймер для слайда и индикатора. Пауза сохраняет оставшееся время.
+  function sync() {
+    if (timer !== undefined) elapsed += performance.now() - started;
+    clearTimeout(timer);
+    timer = undefined;
+    progress?.cancel();
+    toggle.setAttribute('aria-label', running ? 'Остановить автопрокрутку' : 'Включить автопрокрутку');
+    toggle.querySelector('use').setAttribute('href', running ? '#pause' : '#play');
+    const active = running && visible && !document.hidden && !document.querySelector('dialog[open]');
+    if (!reducedMotion.matches && indicators[index].animate) {
+      progress = indicators[index].querySelector('i').animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration, fill: 'both' }
+      );
+      progress.currentTime = elapsed;
+      if (!active) progress.pause();
+    }
+    if (active) {
+      started = performance.now();
+      timer = setTimeout(() => select(index + 1, false), Math.max(0, duration - elapsed));
+    }
+  }
+
+  function select(next, manual = true) {
+    clearTimeout(timer);
+    timer = undefined;
+    elapsed = 0;
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const current = i === index;
+      slide.classList.toggle('current', current);
+      photos[i].classList.toggle('current', current);
+      slide.setAttribute('aria-hidden', String(!current));
+      if (current) indicators[i].setAttribute('aria-current', 'true');
+      else indicators[i].removeAttribute('aria-current');
+    });
+    jump.href = '#' + indicators[index].dataset.link;
+    jump.querySelector('span').textContent = labels[index];
+    if (manual) {
+      hero.querySelector('#slide-status').textContent = indicators[index].getAttribute('aria-label');
+    }
+    sync();
+  }
+
+  hero.querySelector('.slider-controls').hidden = false;
+  indicators.forEach((item, i) => item.addEventListener('click', () => select(i)));
+  hero.querySelector('.prev').addEventListener('click', () => select(index - 1));
+  hero.querySelector('.next').addEventListener('click', () => select(index + 1));
+  toggle.addEventListener('click', () => {
+    running = !running;
+    sync();
+  });
+  hero.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') select(index - 1);
+    if (event.key === 'ArrowRight') select(index + 1);
+  });
+  let origin;
+  hero.addEventListener('touchstart', event => {
+    origin = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  hero.addEventListener('touchend', event => {
+    if (!origin) return;
+    const dx = event.changedTouches[0].clientX - origin.clientX;
+    const dy = event.changedTouches[0].clientY - origin.clientY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select(index + (dx < 0 ? 1 : -1));
+    origin = null;
+  }, { passive: true });
+  hero.addEventListener('touchcancel', () => origin = null, { passive: true });
+  document.addEventListener('visibilitychange', sync);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(hero);
+  }
+  reducedMotion.addEventListener('change', () => {
+    running = !reducedMotion.matches;
+    sync();
+  });
+  sync();
+}
+
+function initContactMenu() {
+  const quick = document.querySelector('.quick');
+  const trigger = quick.querySelector('.quick-toggle');
+  const panel = quick.querySelector('#quick-menu');
+  quick.querySelector('.quick-phone').href = document.querySelector('address [data-tel]').closest('a').href;
+  quick.querySelector('.quick-wa').href = document.querySelector('address [data-phone]').closest('a').href;
+  quick.hidden = false;
+  function expand(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.setAttribute('aria-label', open ? 'Закрыть способы связи' : 'Способы связи');
+    panel.inert = !open;
+  }
+  trigger.addEventListener('click', () => expand(panel.inert));
+  panel.addEventListener('click', () => expand(false));
+  document.addEventListener('click', event => {
+    if (!panel.inert && !quick.contains(event.target)) expand(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!panel.inert && !quick.contains(event.target)) expand(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (!panel.inert && event.key === 'Escape') {
+      expand(false);
+      trigger.focus();
+    }
+  });
+}
+
+// Штанга и инструмент движутся по одной кривой. Маска открывает пройденную часть канала.
+function initDiagrams() {
+  const route = document.querySelector('#route');
+  if (!route.getTotalLength || !route.animate) return;
+  const length = route.getTotalLength();
+  const frames = Array.from({ length: 81 }, (_, i) => {
+    const distance = length * i / 80;
+    const point = route.getPointAtLength(distance);
+    const a = route.getPointAtLength(Math.max(0, distance - 1));
+    const b = route.getPointAtLength(Math.min(length, distance + 1));
+    const angle = Math.atan2(b.y - a.y, b.x - a.x);
+    return {
+      tool: { transform: 'translate(' + point.x + 'px,' + point.y + 'px) rotate(' + angle + 'rad)' },
+      mask: { transform: 'translateX(' + (point.x - 238) + 'px)' }
+    };
+  });
+
+  document.querySelectorAll('.stage').forEach((stage, i) => {
+    const replay = stage.querySelector('.replay');
+    const sequence = i === 0 ? frames : [...frames].reverse();
+    let animations = [];
+    function run() {
+      animations.forEach(animation => animation.cancel());
+      if (reducedMotion.matches) return;
+      const options = { duration: 4600, easing: 'ease-in-out', fill: 'forwards' };
+      animations = [
+        stage.querySelector('.head').animate(sequence.map(frame => frame.tool), options),
+        stage.querySelector('.sweep').animate(sequence.map(frame => frame.mask), options)
+      ];
+    }
+    replay.hidden = reducedMotion.matches;
+    replay.addEventListener('click', run);
+    reducedMotion.addEventListener('change', () => {
+      replay.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) animations.forEach(animation => animation.cancel());
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        run();
+      }, { threshold: .35 });
+      observer.observe(stage.querySelector('svg'));
+    }
+  });
+}
+
+initSlider();
+initContactMenu();
+initDiagrams();
+
+
 // Обычная разметка остаётся видимой без наблюдателя и при отключённой анимации.
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
@@ -254,7 +438,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       reveal(item, Math.min(index, 4) * 65);
     }
   }, { rootMargin: '0px 0px -24px' });
-  document.querySelectorAll('section h2, .cards article, .benefits article, .equipment article, .steps li, .about-media, .team, .questions, .request#inline-request').forEach(item => observer.observe(item));
+  document.querySelectorAll('main > section:not(.hero) h2, .cards article, .benefits article, .equipment article, .steps li, .about-media, .team, .questions, .request#inline-request').forEach(item => observer.observe(item));
 }
 
 // Сохраняем нативную работу details. При изменении высоты плавно сдвигаем следующие строки.

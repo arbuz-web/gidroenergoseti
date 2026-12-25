@@ -52,13 +52,54 @@
         <path d="M14 20h15m-15 24h15m11-24h10a8 12 0 0 1 0 24H40"/>
         <path stroke="var(--red)" d="M25 20q1-3 5-3h10a9 15 0 0 1 0 30H30q-3 0-5-3m5-27a9 15 0 0 1 0 30"/></g>
     </symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8z" fill="currentColor"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M2 10.2 22 2l-5.8 20-5.4-7.5L22 2 7.4 12.6 2 10.2Z" fill="currentColor" stroke-width="1.2"/><path d="m8 14 .7 5 2.3-2.7" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <defs>
+      <pattern id="soil" width="36" height="21" patternUnits="userSpaceOnUse">
+        <path stroke="#b3bfca" opacity=".35" d="m3 12 3-2m15-5h4m-3 12 3-1"/>
+      </pattern>
+      <path id="route" d="M85 97 Q147 188 230 188 H272 Q353 188 416 97" fill="none"/>
+      <g id="ground">
+        <rect width="480" height="250" fill="#303942"/>
+        <path d="M0 98h480v152H0z" fill="#49535c"/>
+        <path d="M0 165q90-15 206-1t274-2v88H0z" fill="#3c4650"/>
+        <path d="M0 221q132-23 245-2t235-7v38H0z" fill="#333d46"/>
+        <rect y="98" width="480" height="152" fill="url(#soil)"/>
+        <g fill="#4a545f">
+          <path d="M315 97V53h18v-8h14v52m3 0V28h24v69m4 0V56h16v41M107 97V64h17V46h18v51"/>
+          <path d="M171 97V75l15-14 16 14v22m3 0V53h13v44"/>
+        </g>
+        <path d="M0 97h480" stroke="#cbd3d9" stroke-width="3"/>
+        <path d="M151 94h175" stroke="#87939f" stroke-width="6"/>
+        <path d="M153 93h170" stroke="white" stroke-dasharray="14 8"/>
+        <g fill="none" stroke="#a8b5c1" stroke-width="2">
+          <path d="M161 92V42l6-5h12m140 55V42l-6-5h-12"/>
+          <path d="M169 38h10m122 0h10" stroke="white" stroke-width="3"/>
+        </g>
+        <path d="M213 81h40V56h-40z" fill="#e1e6ea"/>
+        <path d="M255 66h13l9 10v5h-22z" fill="#c6ced3"/>
+        <path d="M259 68h8l6 7h-14Z" fill="#35414b"/>
+        <path d="M213 83h65" stroke="#828e99" stroke-width="4"/>
+        <g fill="#202830" stroke="#acb6bd" stroke-width="2"><circle cx="224" cy="85" r="6"/><circle cx="265" cy="85" r="6"/></g>
+        <rect x="14" y="82" width="57" height="13" rx="6" fill="#22282f" stroke="#b4bec5" stroke-width="2"/>
+        <path d="M21 88h44" stroke="#c6ced6" stroke-dasharray="4 5" stroke-width="6"/>
+        <path d="M13 81V57h27V45h14l14 36Z" fill="#ed3737"/>
+        <path d="M43 49h9l5 14H43Z" fill="#1d262e"/>
+        <path d="M18 64h16m-16 5h16m-16 5h16" stroke="#481d23" stroke-width="2"/>
+        <path d="M46 40 85 97" stroke="#ccd4da" stroke-width="8"/>
+        <path d="M48 43 79 88" stroke="#ec3135" stroke-width="5"/>
+        <path d="M60 54 44 31" stroke="#e33a3a" stroke-width="13"/>
+      </g>
+    </defs>
   </svg>
   <a class="skip" href="#main">К содержанию</a>
   <header class="header">
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="images/mark.svg" width="46" height="41" alt="">Гидроэнергосети</a>
       <nav class="primary" aria-label="Основное меню">
-        <a href="#services">Услуги</a><a href="#about">О компании</a><a href="#projects">Проекты</a><a href="#prices">Стоимость</a><a href="#contacts">Контакты</a>
+        <a href="#services">Услуги</a><a href="#technology">Как работает ГНБ</a><a href="#about">О компании</a><a href="#equipment">Техника</a><a href="#projects">Проекты</a><a href="#prices">Стоимость</a><a href="#contacts">Контакты</a>
       </nav>
       <button class="square burger" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" hidden><span></span></button>
     </div>
@@ -66,7 +107,7 @@
   <dialog id="menu" aria-label="Меню сайта">
     <div class="menu-head"><strong>Меню</strong><button class="square close" aria-label="Закрыть меню" data-close></button></div>
     <nav aria-label="Все разделы">
-      <a href="#services">Услуги</a><a href="#advantages">Преимущества</a><a href="#about">О компании</a>
+      <a href="#services">Услуги</a><a href="#advantages">Преимущества</a><a href="#technology">Как работает ГНБ</a><a href="#about">О компании</a>
       <a href="#parameters">Параметры бурения</a><a href="#equipment">Оборудование и техника</a>
       <a href="#projects">Выполненные проекты</a><a href="#prices">Стоимость услуг</a>
       <a href="#steps">Этапы сотрудничества</a><a href="#faq">Частые вопросы</a><a href="#contacts">Контакты</a>
@@ -74,36 +115,62 @@
     <a class="button" href="#contacts" data-request>Оставить заявку<svg class="icon"><use href="#arrow"/></svg></a>
   </dialog>
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-roledescription="карусель" aria-label="Гидроэнергосети">
+      <div class="backdrops" aria-hidden="true">
+        <img class="current" src="images/rig.jpg" width="1600" height="678" alt="" fetchpriority="high">
+        <img src="images/equipment.jpg" width="1033" height="981" alt="">
+        <img src="images/bikin.jpg" width="1144" height="644" alt="">
+        <img src="images/river.jpg" width="819" height="461" alt="">
+      </div>
       <div class="wrap hero-layout">
-        <div class="intro">
-          <div class="location"><svg class="icon"><use href="#pin"/></svg>Хабаровск и Дальний Восток</div>
-          <h1>ГНБ и монтаж <br>инженерных сетей</h1>
-          <p>Прокладываем водопроводы, канализацию, газопроводы и кабельные линии</p>
-          <dl class="hero-specs">
-            <div><dt>Длина бурения</dt><dd>До 600 м</dd></div>
-            <div><dt>Диаметр труб</dt><dd>32–900 мм</dd></div>
-          </dl>
-          <div class="actions">
-            <a class="button" href="#contacts" data-request>Запросить расчёт<svg class="icon"><use href="#arrow"/></svg></a>
-            <a class="jump" href="#services">Наши услуги<svg class="icon"><use href="#down"/></svg></a>
+        <div class="slides">
+          <div class="intro current">
+            <div class="location"><svg class="icon"><use href="#pin"/></svg>Хабаровск и Дальний Восток</div>
+            <h1>ГНБ и монтаж <br>инженерных сетей</h1>
+            <p>Прокладываем водопроводы, канализацию, газопроводы и кабельные линии</p>
+            <dl class="hero-specs">
+              <div><dt>Длина бурения</dt><dd>До 600 м</dd></div>
+              <div><dt>Диаметр труб</dt><dd>32–900 мм</dd></div>
+            </dl>
+          </div>
+          <div class="intro" aria-hidden="true">
+            <div class="location"><svg class="icon"><use href="#truck"/></svg>Оборудование компании</div>
+            <h2>Буровые установки <br>и спецтехника</h2>
+            <p>Для бурения используем GOODENG 360 LS и DITCH WITCH. Траекторию контролируем с помощью локационной системы SNS 7T.</p>
+          </div>
+          <div class="intro" aria-hidden="true">
+            <div class="location"><svg class="icon"><use href="#pin"/></svg>Бикин, Хабаровский край</div>
+            <h2>Водопровод <br>под путями ДВЖД</h2>
+            <p>Проложили основную линию водопровода под железнодорожной магистралью у станции Бикин.</p>
+            <dl class="hero-specs">
+              <div><dt>Длина перехода</dt><dd>243 м</dd></div>
+              <div><dt>Диаметр трубы</dt><dd>710 мм</dd></div>
+            </dl>
+          </div>
+          <div class="intro" aria-hidden="true">
+            <div class="location"><svg class="icon"><use href="#pin"/></svg>География работ</div>
+            <h2>Четыре региона <br>Дальнего Востока</h2>
+            <p>Работаем в Хабаровском и Приморском краях, Амурской области и Еврейской автономной области.</p>
           </div>
         </div>
-        <figure class="scheme" aria-label="Принцип ГНБ">
-          <img src="images/drilling.svg" width="860" height="600" alt="Условная схема ГНБ в разрезе. Труба проходит под дорогой между двумя точками выхода на поверхность.">
-          <div class="marker machine">
-            <button type="button" aria-expanded="false" aria-controls="rig-info" aria-label="Буровая установка"></button>
-            <div class="note" id="rig-info" hidden><strong>Буровая установка</strong>Задаёт направление бурения на входе в грунт.</div>
+        <div class="actions">
+          <a class="button" href="#contacts" data-request>Запросить расчёт<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="jump" href="#services"><span>Наши услуги</span><svg class="icon"><use href="#down"/></svg></a>
+        </div>
+        <div class="slider-controls" hidden>
+          <div class="indicators">
+            <button type="button" data-link="services" aria-label="Слайд 1. Наши услуги" aria-current="true"><span>01</span> Наши услуги<i></i></button>
+            <button type="button" data-link="equipment" aria-label="Слайд 2. Техника"><span>02</span> Техника<i></i></button>
+            <button type="button" data-link="projects" aria-label="Слайд 3. Проекты"><span>03</span> Проекты<i></i></button>
+            <button type="button" data-link="about" aria-label="Слайд 4. География"><span>04</span> География<i></i></button>
           </div>
-          <div class="marker crossing">
-            <button type="button" aria-expanded="false" aria-controls="road-info" aria-label="Переход под дорогой"></button>
-            <div class="note" id="road-info" hidden><strong>Переход под дорогой</strong>Трасса проходит под проезжей частью без вскрытия покрытия.</div>
+          <div class="slide-buttons">
+            <button class="prev" type="button" aria-label="Предыдущий слайд"><svg class="icon"><use href="#down"/></svg></button>
+            <button class="autoplay" type="button" aria-label="Остановить автопрокрутку"><svg class="icon"><use href="#pause"/></svg></button>
+            <button class="next" type="button" aria-label="Следующий слайд"><svg class="icon"><use href="#down"/></svg></button>
           </div>
-          <div class="marker tube">
-            <button type="button" aria-expanded="false" aria-controls="pipe-info" aria-label="Трубопровод"></button>
-            <div class="note" id="pipe-info" hidden><strong>Трубопровод</strong>Трубу протягивают по подготовленному каналу.</div>
-          </div>
-        </figure>
+        </div>
+        <p class="sr" role="status" id="slide-status"></p>
       </div>
     </section>
     <section class="wrap section" id="services">
@@ -146,13 +213,104 @@
         </article>
       </div>
     </section>
-    <section class="wrap ruled" id="advantages">
+    <section class="graphite" id="advantages">
+      <div class="wrap section">
       <h2>Преимущества</h2>
       <div class="benefits">
         <article><h3>Четыре региона</h3><p>Работаем в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях.</p></article>
         <article><h3>Трубы до 900 мм</h3><p>Работаем с ПНД, высокопрочным чугуном и сталью.</p></article>
         <article><h3>Оборудование для ГНБ</h3><p>В распоряжении компании есть буровые установки, локационная система и вспомогательная техника.</p></article>
         <article><h3>Сложные условия</h3><p>Есть опыт бурения в сложных инженерно-геологических условиях и на тесных городских площадках.</p></article>
+      </div>
+      </div>
+    </section>
+    <section id="technology">
+      <div class="wrap section split concept">
+        <div>
+          <h2>Как работает ГНБ</h2>
+          <p class="lead">При горизонтально-направленном бурении трубу или защитный футляр прокладывают под землёй без сплошной траншеи.</p>
+          <p>На схеме показан переход под дорогой. Буровая установка находится с одной стороны, а трубу подают с другой. Дорожное покрытие над трассой остаётся на месте.</p>
+          <a class="jump" href="#drilling-stages">Три этапа бурения<svg class="icon"><use href="#down"/></svg></a>
+        </div>
+        <figure class="scheme" aria-label="Принцип ГНБ">
+          <img src="images/drilling.svg" loading="lazy" width="860" height="600" alt="Условная схема ГНБ в разрезе. Труба проходит под дорогой между двумя точками выхода на поверхность.">
+          <div class="marker machine">
+            <button type="button" aria-expanded="false" aria-controls="rig-info" aria-label="Буровая установка"></button>
+            <div class="note" id="rig-info" hidden><strong>Буровая установка</strong>Задаёт направление бурения на входе в грунт.</div>
+          </div>
+          <div class="marker crossing">
+            <button type="button" aria-expanded="false" aria-controls="road-info" aria-label="Переход под дорогой"></button>
+            <div class="note" id="road-info" hidden><strong>Переход под дорогой</strong>Трасса проходит под проезжей частью без вскрытия покрытия.</div>
+          </div>
+          <div class="marker tube">
+            <button type="button" aria-expanded="false" aria-controls="pipe-info" aria-label="Трубопровод"></button>
+            <div class="note" id="pipe-info" hidden><strong>Трубопровод</strong>Трубу протягивают по подготовленному каналу.</div>
+          </div>
+        </figure>
+      </div>
+      <div class="graphite" id="drilling-stages">
+        <div class="wrap section stages">
+          <article class="stage">
+            <svg class="cutaway" viewBox="0 0 480 250" aria-hidden="true">
+              <defs>
+                <clipPath id="advance-0"><rect class="sweep" x="-242" width="480" height="250"/></clipPath>
+              </defs>
+              <use href="#ground"/>
+              <use href="#route" stroke="#e2e8ec" stroke-width="2" stroke-dasharray="6 5"/>
+              <use href="#route" stroke="#d7dde1" stroke-width="4" clip-path="url(#advance-0)"/>
+              <g clip-path="url(#advance-0)">
+                <use href="#route" stroke="#f74442" stroke-width="6"/>
+              </g>
+              <g class="head" transform="translate(238 188)">
+                <path d="M-19-7H4L18 0 4 7h-23Z" fill="#fb4241" stroke="#fff" stroke-width="2"/><path d="M-11-6V6m6-12V6" stroke="#fff" stroke-width="2"/>
+              </g>
+              <path d="M200 222h80l-9-8m9 8-9 8" fill="none" stroke="white" stroke-width="3"/>
+            </svg>
+            <h3><span>01</span> Пилотное бурение</h3>
+            <p>Буровая головка проходит под препятствием от точки входа к точке выхода. Оператор отслеживает её положение с помощью локационной системы.</p>
+            <button type="button" class="replay" hidden><svg class="icon"><use href="#repeat"/></svg>Повторить</button>
+          </article>
+          <article class="stage">
+            <svg class="cutaway" viewBox="0 0 480 250" aria-hidden="true">
+              <defs>
+                <clipPath id="advance-1"><rect class="sweep" x="238" width="480" height="250"/></clipPath>
+              </defs>
+              <use href="#ground"/>
+              <use href="#route" stroke="#171e25" stroke-width="9"/>
+              <use href="#route" stroke="#d7dde1" stroke-width="4" />
+              <g clip-path="url(#advance-1)">
+                <use href="#route" stroke="#171e25" stroke-width="24"/><use href="#route" stroke="#a9b5bf" stroke-width="4"/>
+              </g>
+              <g class="head" transform="translate(238 188)">
+                <path d="M-20 0 4-14h7v28H4Z" fill="#f3413e" stroke="white" stroke-width="2"/><path d="M-8-7V7M-2-10v20M5-14v28" stroke="white" stroke-width="2"/>
+              </g>
+              <path d="M280 222h-80l9-8m-9 8 9 8" fill="none" stroke="white" stroke-width="3"/>
+            </svg>
+            <h3><span>02</span> Расширение скважины</h3>
+            <p>На выходе вместо головки закрепляют расширитель. Установка тянет его обратно, увеличивая диаметр канала.</p>
+            <button type="button" class="replay" hidden><svg class="icon"><use href="#repeat"/></svg>Повторить</button>
+          </article>
+          <article class="stage">
+            <svg class="cutaway" viewBox="0 0 480 250" aria-hidden="true">
+              <defs>
+                <clipPath id="advance-2"><rect class="sweep" x="238" width="480" height="250"/></clipPath>
+              </defs>
+              <use href="#ground"/>
+              <use href="#route" stroke="#171e25" stroke-width="24"/>
+              <use href="#route" stroke="#d7dde1" stroke-width="4" />
+              <g clip-path="url(#advance-2)">
+                <use href="#route" stroke="#ef3336" stroke-width="15"/><use href="#route" stroke="#ff8181" stroke-width="3" y="-3"/>
+              </g>
+              <g class="head" transform="translate(238 188)">
+                <path d="M-20 0 4-14h7v28H4Z" fill="#f3413e" stroke="white" stroke-width="2"/><path d="M-8-7V7M-2-10v20M5-14v28" stroke="white" stroke-width="2"/><path d="M12 0h11" stroke="#f3f5f7" stroke-width="6"/>
+              </g>
+              <path d="M280 222h-80l9-8m-9 8 9 8" fill="none" stroke="white" stroke-width="3"/>
+            </svg>
+            <h3><span>03</span> Протяжка трубы</h3>
+            <p>Трубу соединяют с расширителем через вертлюг и протягивают по подготовленному каналу к буровой установке.</p>
+            <button type="button" class="replay" hidden><svg class="icon"><use href="#repeat"/></svg>Повторить</button>
+          </article>
+        </div>
       </div>
     </section>
     <section class="pale" id="about">
@@ -241,7 +399,10 @@
           <article data-category="Водоснабжение">
             <img class="media" src="images/bikin.jpg" width="1144" height="644" loading="lazy" alt="Буровая установка у железнодорожной магистрали в Бикине">
             <h3>Прокладка водопровода в Бикине</h3>
-            <p>Диаметр 710 мм · Длина 243 м</p>
+            <dl class="hero-specs">
+              <div><dt>Длина перехода</dt><dd>243 м</dd></div>
+              <div><dt>Диаметр трубы</dt><dd>710 мм</dd></div>
+            </dl>
             <p class="project-story">Под главной магистралью Дальневосточной железной дороги (ДВЖД) у станции Бикин проложили основную линию городского водопровода.</p>
           </article>
           <article data-category="Кабельные линии">
@@ -341,6 +502,16 @@
       <a class="square up" href="#top" aria-label="Наверх"><svg class="icon"><use href="#down"/></svg></a>
     </div>
   </footer>
+  <div class="quick" hidden>
+    <button class="quick-toggle" type="button" aria-label="Способы связи" aria-controls="quick-menu" aria-expanded="false">
+      <svg class="icon"><use href="#plane"/></svg>
+    </button>
+    <div id="quick-menu" inert>
+      <a class="quick-wa" rel="noreferrer"><svg class="icon"><use href="#whatsapp"/></svg>Написать в WhatsApp</a>
+      <button type="button" data-request><svg class="icon"><use href="#mail"/></svg>Оставить заявку</button>
+      <a class="quick-phone"><svg class="icon"><use href="#phone"/></svg>Позвонить</a>
+    </div>
+  </div>
   <dialog id="project-detail" aria-labelledby="project-title">
     <button class="square close" data-close aria-label="Закрыть проект"></button>
     <div class="project-body"></div>
