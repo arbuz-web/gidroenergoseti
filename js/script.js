@@ -3,6 +3,12 @@
 const WA_PHONE = '+7 (962) 585-15-55';
 const PHONE = '+7 (914) 208-12-22';
 const EMAIL = 'ges_gnb@mail.ru';
+const chatNumber = WA_PHONE.replace(/\D/g, '');
+const SOCIAL_LINKS = {
+  whatsapp: 'https://wa.me/' + chatNumber,
+  telegram: 'https://t.me/+' + chatNumber,
+  max: '' // Только подтверждённая HTTPS-ссылка на профиль компании в MAX.
+};
 // Читаем названия из разметки, чтобы карточки были доступны и без JavaScript.
 const SERVICES = Array.from(document.querySelectorAll('.tile'), card => ({
   card,
@@ -30,7 +36,8 @@ function setContact(selector, value, href) {
   field.closest('a').href = href;
 }
 setContact('[data-tel]', PHONE, 'tel:+' + PHONE.replace(/\D/g, ''));
-setContact('[data-phone]', WA_PHONE, 'https://wa.me/' + WA_PHONE.replace(/\D/g, ''));
+setContact('[data-phone]', WA_PHONE, 'tel:+' + chatNumber);
+document.querySelector('#year').textContent = new Date().getFullYear();
 setContact('[data-email]', EMAIL, 'mailto:' + EMAIL);
 document.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-hidden', 'true'));
 
@@ -52,6 +59,21 @@ document.querySelectorAll('dialog').forEach(dialog => {
 });
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) menu.close();
+});
+
+const photoDialog = document.querySelector('#equipment-photo');
+const equipmentImage = new Image();
+document.querySelectorAll('.photo-link').forEach(link => {
+  const name = link.closest('article').querySelector('h3').textContent;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.setAttribute('aria-label', 'Открыть фото. ' + name);
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    equipmentImage.alt = name;
+    equipmentImage.src = link.href;
+    photoDialog.append(equipmentImage);
+    photoDialog.showModal();
+  });
 });
 
 // На схеме одновременно открыто одно пояснение.
@@ -124,7 +146,7 @@ projectCards.forEach(card => {
     title.id = 'project-title';
     title.textContent = card.querySelector('h3').textContent;
     body.replaceChildren(title, card.querySelector('.media').cloneNode(true));
-    card.querySelectorAll('dl, p').forEach(p => body.append(p.cloneNode(true)));
+    card.querySelectorAll('p').forEach(p => body.append(p.cloneNode(true)));
     projectDialog.showModal();
     projectDialog.scrollTop = 0;
   });
@@ -134,7 +156,6 @@ projectCards.forEach(card => {
 function showApplication(service = '') {
   if (menu.open) menu.close();
   const form = modal.querySelector('form');
-  if (form.hidden) resetResult(modal);
   form.elements.service.value = service;
   modal.showModal();
   modal.querySelector('.request').scrollTop = 0;
@@ -174,71 +195,105 @@ document.querySelectorAll('[data-request]').forEach(link => {
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     event.preventDefault();
-    if (link.closest('.quick')) document.querySelector('.quick-toggle').focus();
     showApplication();
   });
 });
 
-function resetResult(container) {
-  container.querySelector('.result').hidden = true;
-  container.querySelector('form').hidden = false;
-  container.querySelector('.demo').hidden = false;
-}
-function phoneError(value) {
-  if (!value.trim()) return 'Укажите телефон.';
-  const compact = value.replace(/[\s-]/g, '');
-  if (!/^(?:\+?7|8)?(?:\([3489]\d{2}\)|[3489]\d{2})\d{7}$/.test(compact)) {
-    return 'Проверьте номер. Пример +7 (900) 000-00-00.';
+const chooser = document.querySelector('#messengers');
+const choices = chooser.querySelector('.choices');
+const copyStatus = chooser.querySelector('[role="status"]');
+const manualCopy = chooser.querySelector('textarea');
+let draft = '';
+
+function initChannels() {
+  const panel = document.querySelector('#quick-menu');
+  for (const link of document.querySelectorAll('[data-channels] a')) {
+    const key = link.dataset.chat;
+    const url = SOCIAL_LINKS[key];
+    if (url) {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.removeAttribute('role');
+      link.removeAttribute('title');
+      link.removeAttribute('aria-disabled');
+      link.querySelector('small')?.remove();
+    }
+    panel.append(link.cloneNode(true));
+    const choice = link.cloneNode(true);
+    if (key === 'max') choice.querySelector('img').src = 'images/max-white.svg';
+    choices.append(choice);
   }
-  return '';
 }
+
+// При запрете доступа к буферу оставляем текст доступным для ручного выделения.
+async function copyDraft() {
+  const message = draft;
+  if (!message) return;
+  try {
+    await navigator.clipboard.writeText(message);
+    if (draft !== message) return;
+    copyStatus.textContent = 'Текст скопирован. Вставьте его в чат и отправьте.';
+  } catch {
+    if (draft !== message) return;
+    copyStatus.textContent = 'Браузер не разрешил копирование. Скопируйте текст ниже и вставьте в чат.';
+    manualCopy.value = message;
+    manualCopy.hidden = false;
+    manualCopy.focus();
+    manualCopy.select();
+  }
+}
+
+function chooseMessenger(form) {
+  const { service, locality, comment } = form.elements;
+  draft = [
+    'Здравствуйте! Хотел бы оставить заявку.',
+    '',
+    'Услуга: ' + service.value,
+    'Населённый пункт: ' + locality.value.trim(),
+    'Комментарий: ' + (comment.value.trim() || '—')
+  ].join('\n');
+  const query = '?text=' + encodeURIComponent(draft);
+  // Длинные адреса могут обрезаться при переходе из браузера в приложение.
+  const longMessage = query.length + Math.max(SOCIAL_LINKS.telegram.length, SOCIAL_LINKS.whatsapp.length) > 2000;
+  for (const link of choices.querySelectorAll('a[href]')) {
+    const key = link.dataset.chat;
+    const base = SOCIAL_LINKS[key];
+    const copy = key === 'max' || longMessage;
+    link.href = copy ? base : base + query;
+    link.onclick = copy ? copyDraft : null;
+  }
+  copyStatus.textContent = longMessage
+    ? 'Для длинной заявки скопируем текст при выборе мессенджера. Вставьте его в чат.'
+    : 'Если чат откроется без текста, вернитесь сюда и скопируйте заявку.';
+  chooser.showModal();
+}
+
+chooser.querySelector('.copy').addEventListener('click', copyDraft);
+chooser.addEventListener('close', () => {
+  draft = '';
+  manualCopy.value = '';
+  manualCopy.hidden = true;
+  copyStatus.textContent = '';
+  for (const link of choices.querySelectorAll('a[href]')) {
+    link.href = SOCIAL_LINKS[link.dataset.chat];
+    link.onclick = null;
+  }
+});
 
 function prepareForm(container, id) {
   const form = container.querySelector('form');
-  const {phone, consent} = form.elements;
-  const result = container.querySelector('.result');
-  const fields = [phone, consent];
-  const errors = form.querySelectorAll('.error');
-  consent.id = id + '-consent';
-  form.querySelector('.agreement label').htmlFor = consent.id;
-  fields.forEach((field, i) => {
-    errors[i].id = id + '-error-' + i;
-    field.setAttribute('aria-describedby', errors[i].id);
-    field.addEventListener('input', () => {
-      if (field.hasAttribute('aria-invalid')) validate(field, i);
-    });
-  });
-  function validate(field, i) {
-    const message = field === phone ? phoneError(phone.value) :
-      (consent.checked ? '' : 'Подтвердите согласие для проверки формы.');
-    errors[i].textContent = message;
-    errors[i].hidden = !message;
-    if (message) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
-    return !message;
-  }
-  // Демо: проверяем только в браузере, без сети и хранилищ.
+  const hint = form.querySelector('.hint');
+  hint.id = id + '-hint';
+  form.elements.comment.setAttribute('aria-describedby', hint.id);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const invalid = fields.filter((field, i) => !validate(field, i));
-    if (invalid.length) {
-      invalid[0].focus();
-      return;
-    }
-    form.reset();
-    form.hidden = true;
-    container.querySelector('.demo').hidden = true;
-    result.hidden = false;
-    result.focus();
-    container.scrollTop = 0;
-  });
-  result.querySelector('button').addEventListener('click', () => {
-    resetResult(container);
-    form.elements.service.focus();
+    chooseMessenger(form);
   });
   form.hidden = false;
 }
 
+initChannels();
 prepareForm(inline, 'inline');
 prepareForm(popup, 'modal');
 
@@ -348,16 +403,43 @@ function initContactMenu() {
   const quick = document.querySelector('.quick');
   const trigger = quick.querySelector('.quick-toggle');
   const panel = quick.querySelector('#quick-menu');
-  quick.querySelector('.quick-phone').href = document.querySelector('address [data-tel]').closest('a').href;
-  quick.querySelector('.quick-wa').href = document.querySelector('address [data-phone]').closest('a').href;
+  quick.querySelector('.quick-phone').href = 'tel:+' + chatNumber;
   quick.hidden = false;
+  // Если мобильное меню попадает на кнопку или поле, оставляем элемент над ним.
+  function makeRoomForPanel() {
+    if (!window.matchMedia('(max-width: 759px)').matches) return;
+    const edge = quick.getBoundingClientRect().bottom + 7;
+    const top = edge - panel.offsetHeight - 8;
+    const targets = document.querySelectorAll(
+      'main .button, main input, main select, main textarea, .contact, .channels, .hours, .footer a, .slider-controls'
+    );
+    let shift = 0;
+    for (const target of targets) {
+      const rect = target.getBoundingClientRect();
+      if (rect.height && rect.top < edge && rect.bottom > top) {
+        shift = Math.max(shift, rect.bottom - top);
+      }
+    }
+    if (shift) window.scrollBy({ top: shift, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
   function expand(open) {
+    if (open) makeRoomForPanel();
     trigger.setAttribute('aria-expanded', String(open));
     trigger.setAttribute('aria-label', open ? 'Закрыть способы связи' : 'Способы связи');
     panel.inert = !open;
   }
   trigger.addEventListener('click', () => expand(panel.inert));
-  panel.addEventListener('click', () => expand(false));
+  function closeOnScroll() {
+    if (!panel.inert && phoneLayout.matches) expand(false);
+  }
+  window.addEventListener('touchmove', closeOnScroll, { passive: true });
+  window.addEventListener('wheel', closeOnScroll, { passive: true });
+  panel.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) {
+      expand(false);
+      trigger.focus({ preventScroll: true });
+    }
+  });
   document.addEventListener('click', event => {
     if (!panel.inert && !quick.contains(event.target)) expand(false);
   });
@@ -429,8 +511,8 @@ function syncPhoneLayout() {
   layoutWidth = width;
   const compact = width <= 520 && window.matchMedia('(max-height: 730px)').matches;
   root.classList.toggle('compact-screen', compact);
-  if (compact) root.style.setProperty('--compact-photo', root.clientHeight / 4 + 'px');
-  else root.style.removeProperty('--compact-photo');
+  if (width <= 520) root.style.setProperty('--phone-height', root.clientHeight + 'px');
+  else root.style.removeProperty('--phone-height');
 }
 syncPhoneLayout();
 window.addEventListener('resize', syncPhoneLayout, { passive: true });

@@ -5,20 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
-  <meta name="description" content="Гидроэнергосети, Хабаровск. Горизонтально-направленное бурение, буровые работы и монтаж наружных инженерных сетей. Макет сайта.">
+  <meta name="description" content="Горизонтально-направленное бурение и монтаж инженерных сетей в Хабаровске и на Дальнем Востоке. Прокладка труб и кабелей под дорогами, путями и реками.">
   <title>Гидроэнергосети — ГНБ и монтаж инженерных сетей в Хабаровске</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Гидроэнергосети">
+  <meta property="og:title" content="ГНБ и монтаж инженерных сетей в Хабаровске — Гидроэнергосети">
+  <meta property="og:description" content="Прокладываем трубы и кабели под дорогами, железнодорожными путями и реками на Дальнем Востоке.">
+  <!-- Адреса canonical, og:url и og:image добавляет prepare.mjs после выбора домена. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Гидроэнергосети",
+    "legalName": "ООО «ГИДРОЭНЕРГОСЕТИ»",
+    "taxID": "2700043490",
+    "telephone": ["+79625851555", "+79142081222"],
+    "email": "ges_gnb@mail.ru",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "680045",
+      "addressCountry": "RU",
+      "addressRegion": "Хабаровский край",
+      "addressLocality": "Хабаровск",
+      "streetAddress": "ул. Юности, д. 17"
+    }
+  }
+  </script>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script defer src="js/script.js?v=2"></script>
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script defer src="js/script.js?v=5"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M3.3 17.1a10 10 0 1 1 3.6 3.6L2 22z"/><path fill="currentColor" stroke="none" d="M8.2 6.7h1c.3 0 .4.2.6.6l1 2.3c.2.6-.4 1.1-.9 1.7-.2.2-.1.4 0 .6.9 1.5 2 2.4 3.6 3.1.3.1.5.1.7-.2l1-1.2q.3-.4.8-.2l2.4 1.2c.4.2.2 1.4-.2 2-1.1 1.5-2.7 1.7-5.3.6-2.7-1.1-5.2-3.7-6.1-6.1-.7-2 0-3.3.8-4.1z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 5-5 3 3 6-7 5 6"/></symbol>
-    <symbol id="video" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
     <symbol id="bore" viewBox="0 0 64 64">
       <path d="M3 25h58M5 34h6m42 0h6M5 44h9m36 0h9M5 54h54M9 25l9-15 17 10v5M14 25l6-9 10 6v3"/>
       <path stroke="var(--red)" d="m6 11 19 28q4 6 11 6h2q7 0 11-7l7-13m-9 1 9-1 3 8"/>
@@ -97,10 +122,11 @@
   <a class="skip" href="#main">К содержанию</a>
   <header class="header">
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="images/mark.svg" width="46" height="41" alt="">Гидроэнергосети</a>
+      <a class="brand" href="#top"><img src="images/mark.svg" width="46" height="41" alt="">ГидроЭнергоСети</a>
       <nav class="primary" aria-label="Основное меню">
         <a href="#services">Услуги</a><a href="#technology">Как работает ГНБ</a><a href="#about">О компании</a><a href="#equipment">Техника</a><a href="#projects">Проекты</a><a href="#prices">Стоимость</a><a href="#contacts">Контакты</a>
       </nav>
+      <a class="button header-contact" href="#contacts">Связаться</a>
       <button class="square burger" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" hidden><span></span></button>
     </div>
   </header>
@@ -108,30 +134,26 @@
     <div class="menu-head"><strong>Меню</strong><button class="square close" aria-label="Закрыть меню" data-close></button></div>
     <nav aria-label="Все разделы">
       <a href="#services">Услуги</a><a href="#advantages">Преимущества</a><a href="#technology">Как работает ГНБ</a><a href="#about">О компании</a>
-      <a href="#parameters">Параметры бурения</a><a href="#equipment">Оборудование и техника</a>
+      <a href="#parameters">Параметры бурения и сварки</a><a href="#equipment">Оборудование и техника</a>
       <a href="#projects">Выполненные проекты</a><a href="#prices">Стоимость услуг</a>
       <a href="#steps">Этапы сотрудничества</a><a href="#faq">Частые вопросы</a><a href="#contacts">Контакты</a>
     </nav>
     <a class="button" href="#contacts" data-request>Оставить заявку<svg class="icon"><use href="#arrow"/></svg></a>
   </dialog>
   <main id="main">
-    <section class="hero" aria-roledescription="карусель" aria-label="Гидроэнергосети">
+    <section class="hero" aria-roledescription="карусель" aria-label="ГидроЭнергоСети">
       <div class="backdrops" aria-hidden="true">
-        <img class="current" src="images/rig.jpg" width="1600" height="678" alt="" fetchpriority="high">
-        <img src="images/equipment.jpg" width="1033" height="981" alt="">
-        <img src="images/bikin.jpg" width="1144" height="644" alt="">
-        <img src="images/river.jpg" width="819" height="461" alt="">
+        <img class="current" src="images/bikin.webp" srcset="images/bikin-small.webp 720w, images/bikin.webp 1144w" sizes="(max-width: 759px) 100vw, 65vw" width="1144" height="644" alt="" fetchpriority="high">
+        <img decoding="async" src="images/equipment.webp" width="1033" height="981" alt="" fetchpriority="low">
+        <img decoding="async" src="images/rig.webp" srcset="images/rig-small.webp 720w, images/rig.webp 1600w" sizes="(max-width: 759px) 100vw, 65vw" width="1600" height="678" alt="" fetchpriority="low">
+        <img decoding="async" src="images/river.webp" width="819" height="461" alt="" fetchpriority="low">
       </div>
       <div class="wrap hero-layout">
         <div class="slides">
           <div class="intro current">
             <div class="location"><svg class="icon"><use href="#pin"/></svg>Хабаровск и Дальний Восток</div>
             <h1>ГНБ и монтаж <br>инженерных сетей</h1>
-            <p>Прокладываем водопроводы, канализацию, газопроводы и кабельные линии</p>
-            <dl class="hero-specs">
-              <div><dt>Длина бурения</dt><dd>До 600 м</dd></div>
-              <div><dt>Диаметр труб</dt><dd>32–900 мм</dd></div>
-            </dl>
+            <p>Прокладываем коммуникации под железнодорожными путями, автомобильными дорогами и реками</p>
           </div>
           <div class="intro" aria-hidden="true">
             <div class="location"><svg class="icon"><use href="#truck"/></svg>Оборудование компании</div>
@@ -139,22 +161,18 @@
             <p>Для бурения используем GOODENG 360 LS и DITCH WITCH. Траекторию контролируем с помощью локационной системы SNS 7T.</p>
           </div>
           <div class="intro" aria-hidden="true">
-            <div class="location"><svg class="icon"><use href="#pin"/></svg>Бикин, Хабаровский край</div>
-            <h2>Водопровод <br>под путями ДВЖД</h2>
-            <p>Проложили основную линию водопровода под железнодорожной магистралью у станции Бикин.</p>
-            <dl class="hero-specs">
-              <div><dt>Длина перехода</dt><dd>243 м</dd></div>
-              <div><dt>Диаметр трубы</dt><dd>710 мм</dd></div>
-            </dl>
+            <div class="location"><svg class="icon"><use href="#pin"/></svg>Бикин и Артём</div>
+            <h2>Выполненные <br>проекты</h2>
+            <p>В Бикине проложили водопровод под путями ДВЖД, в Артёме — футляр для кабеля под взлётной полосой.</p>
           </div>
           <div class="intro" aria-hidden="true">
             <div class="location"><svg class="icon"><use href="#pin"/></svg>География работ</div>
-            <h2>Четыре региона <br>Дальнего Востока</h2>
-            <p>Работаем в Хабаровском и Приморском краях, Амурской области и Еврейской автономной области.</p>
+            <h2>Весь Дальний <br>Восток</h2>
+            <p>Работаем в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях и других регионах Дальнего Востока.</p>
           </div>
         </div>
         <div class="actions">
-          <a class="button" href="#contacts" data-request>Запросить расчёт<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button" href="#contacts" data-request>Оставить заявку<svg class="icon"><use href="#arrow"/></svg></a>
           <a class="jump" href="#services"><span>Наши услуги</span><svg class="icon"><use href="#down"/></svg></a>
         </div>
         <div class="slider-controls" hidden>
@@ -178,13 +196,13 @@
       <div class="cards services">
         <article class="tile" data-service="Прокладка методом ГНБ">
           <svg class="drawing"><use href="#bore"/></svg>
-          <h3>Бестраншейная прокладка коммуникаций методом ГНБ</h3>
-          <p>Прокладываем коммуникации под дорогами, железнодорожными путями и реками без сплошной траншеи.</p>
+          <h3>Прокладка коммуникаций методом ГНБ</h3>
+          <p>Прокладываем инженерные коммуникации под автомобильными дорогами, железнодорожными путями, реками и другими препятствиями.</p>
         </article>
-        <article class="tile" data-service="Трубы до 900 мм">
+        <article class="tile" data-service="Трубы до 1200 мм">
           <svg class="drawing"><use href="#pipes"/></svg>
-          <h3>Прокладка труб диаметром до 900 мм</h3>
-          <p>Работаем с трубами из ПНД, высокопрочного чугуна (ВЧШГ) и стали. Минимальный диаметр — 32 мм.</p>
+          <h3>Прокладка труб диаметром до 1200 мм</h3>
+          <p>Выполняем прокладку полиэтиленовых, чугунных (ВЧШГ) и стальных труб для наружных инженерных сетей.</p>
         </article>
         <article class="tile" data-service="Монтаж канализации">
           <svg class="drawing"><use href="#sewer"/></svg>
@@ -198,13 +216,13 @@
         </article>
         <article class="tile" data-service="Сварка ПНД-труб">
           <svg class="drawing"><use href="#weld"/></svg>
-          <h3>Стыковая и муфтовая сварка ПНД-труб</h3>
-          <p>Соединяем полиэтиленовые трубы встык или с помощью муфт.</p>
+          <h3>Стыковая и электромуфтовая сварка ПНД-труб</h3>
+          <p>Выполняем стыковую сварку труб диаметром до 800 мм и электромуфтовую сварку до 560 мм.</p>
         </article>
-        <article class="tile" data-service="Линии связи и кабели">
+        <article class="tile" data-service="Оптоволокно и кабели">
           <svg class="drawing"><use href="#cable"/></svg>
-          <h3>Линии связи, телефония и электрические кабели</h3>
-          <p>Прокладываем линии связи, телефонные и электрические кабели, а также защитные футляры для них.</p>
+          <h3>Оптоволоконные линии связи и электрические кабели</h3>
+          <p>Прокладываем оптоволоконные линии связи, электрические кабели и защитные футляры для них.</p>
         </article>
         <article class="tile" data-service="Аренда спецтехники">
           <svg class="drawing"><use href="#truck"/></svg>
@@ -217,8 +235,8 @@
       <div class="wrap section">
       <h2>Преимущества</h2>
       <div class="benefits">
-        <article><h3>Четыре региона</h3><p>Работаем в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях.</p></article>
-        <article><h3>Трубы до 900 мм</h3><p>Работаем с ПНД, высокопрочным чугуном и сталью.</p></article>
+        <article><h3>Весь Дальний Восток</h3><p>Работаем в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях, а также во всех остальных регионах Дальнего Востока.</p></article>
+        <article><h3>Трубы от 25 до 1200 мм</h3><p>Работаем с трубами из ПНД, высокопрочного чугуна и стали.</p></article>
         <article><h3>Оборудование для ГНБ</h3><p>В распоряжении компании есть буровые установки, локационная система и вспомогательная техника.</p></article>
         <article><h3>Сложные условия</h3><p>Есть опыт бурения в сложных инженерно-геологических условиях и на тесных городских площадках.</p></article>
       </div>
@@ -228,8 +246,8 @@
       <div class="wrap section split concept">
         <div>
           <h2>Как работает ГНБ</h2>
-          <p class="lead">При горизонтально-направленном бурении трубу или защитный футляр прокладывают под землёй без сплошной траншеи.</p>
-          <p>На схеме показан переход под дорогой. Буровая установка находится с одной стороны, а трубу подают с другой. Дорожное покрытие над трассой остаётся на месте.</p>
+          <p class="lead">Горизонтально-направленное бурение позволяет прокладывать трубы и защитные футляры под землёй, сохраняя дорожное покрытие и существующую инфраструктуру.</p>
+          <p>На схеме показан переход под дорогой. Буровая установка находится с одной стороны, а трубу подают с другой.</p>
           <a class="jump" href="#drilling-stages">Три этапа бурения<svg class="icon"><use href="#down"/></svg></a>
         </div>
         <figure class="scheme" aria-label="Принцип ГНБ">
@@ -314,23 +332,33 @@
       </div>
     </section>
     <section class="pale" id="about">
-      <div class="wrap section split">
-        <div>
-          <h2>О компании</h2>
-          <p class="lead">ООО «Гидроэнергосети» (ООО «ГЭС») — компания из Хабаровска. Мы прокладываем наружные инженерные сети и выполняем горизонтально-направленное бурение на Дальнем Востоке.</p>
-          <p>В Бикине мы проложили водопровод под железнодорожной магистралью, а в Артёме — футляр для кабеля под взлётной полосой.</p>
-          <h3>Наша команда</h3>
-          <ul class="team">
-            <li>Машинист-оператор буровой машины</li>
-            <li>Оператор локации</li>
-            <li>Механизатор экскаватора</li>
-            <li>Водитель грузового автомобиля</li>
-            <li>Оператор сварочного станка ПНД</li>
-          </ul>
-        </div>
+      <div class="wrap section">
+        <h2>О компании</h2>
+        <p class="lead">ООО «Гидроэнергосети» (ООО «ГЭС») — компания из Хабаровска. Мы прокладываем наружные инженерные сети и выполняем горизонтально-направленное бурение на Дальнем Востоке.</p>
         <div class="about-media">
-          <img src="images/rig.jpg" width="1600" height="678" loading="lazy" alt="Буровая установка GOODENG на рабочей площадке">
-          <div class="media wide"><span><svg class="icon"><use href="#video"/></svg>Добавить видео</span></div>
+          <img decoding="async" src="images/bikin.webp" srcset="images/bikin-small.webp 720w, images/bikin.webp 1144w" sizes="(max-width: 759px) 100vw, 65vw" width="1144" height="644" loading="lazy" alt="Красная буровая установка у железнодорожных путей в Бикине, по которым идёт поезд">
+          <img decoding="async" src="images/welding.webp" srcset="images/welding-small.webp 480w, images/welding.webp 810w" sizes="(max-width: 759px) 42vw, 32vw" width="810" height="1080" loading="lazy" alt="Два сотрудника сваривают полиэтиленовые трубы на обочине дороги">
+        </div>
+        <div class="about-details">
+          <div>
+            <h3>Наши проекты</h3>
+            <ul>
+              <li>Бикин — водопровод под путями ДВЖД.</li>
+              <li>Артём — кабельный футляр под взлётной полосой.</li>
+              <li>Бикин — замена водопровода по федеральному проекту «Чистая вода».</li>
+            </ul>
+            <a class="jump" href="#projects">Все выполненные проекты<svg class="icon"><use href="#down"/></svg></a>
+          </div>
+          <div>
+            <h3>Наша команда</h3>
+            <ul class="team">
+              <li>Машинист-оператор буровой машины</li>
+              <li>Оператор локации</li>
+              <li>Механизатор экскаватора</li>
+              <li>Водитель грузового автомобиля</li>
+              <li>Оператор сварочного станка ПНД</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -338,57 +366,61 @@
       <h2>Технические параметры бурения и сварки</h2>
       <div>
         <dl class="rows">
-          <div><dt>Диаметр прокладываемых труб</dt><dd>32–900 мм</dd></div>
+          <div><dt>Диаметр прокладываемых труб</dt><dd>25–1200 мм</dd></div>
           <div><dt>Длина бурения</dt><dd>до 600 м</dd></div>
           <div><dt>Материалы труб</dt><dd>ПНД, ВЧШГ, сталь</dd></div>
-          <div><dt>Стыковая сварка ПНД</dt><dd>63–630 мм</dd></div>
-          <div><dt>Муфтовая сварка ПНД</dt><dd>63–500 мм</dd></div>
+          <div><dt>Стыковая сварка ПНД</dt><dd>110–800 мм</dd></div>
+          <div><dt>Электромуфтовая сварка ПНД</dt><dd>25–560 мм</dd></div>
         </dl>
       </div>
     </section>
     <section class="wrap" id="equipment">
       <h2>Оборудование и техника</h2>
       <div class="equipment">
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Буровая установка GOODENG 360 LS</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Буровая установка DITCH WITCH</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Грузовой автомобиль с манипулятором HOWO</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Экскаватор DOOSAN 190</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Водовоз MMC CANTER</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Локационная система SNS 7T</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Станок для сварки ПНД-труб</h3><p>Диаметр до 500 мм</p></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Электростанции</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Смеситель буровых растворов</h3></div>
-        </article>
-        <article>
-          <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
-          <div><h3>Вспомогательное оборудование для ГНБ</h3></div>
-        </article>
+          <article>
+            <h3>Буровая установка GOODENG GS1000-LS</h3>
+            <a class="photo-link" href="images/goodeng.webp"><svg class="icon"><use href="#photo"/></svg>Открыть фото</a>
+          </article>
+          <article>
+            <h3>Буровая установка GOODENG 360 LS</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Буровая установка DITCH WITCH</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Грузовой автомобиль с манипулятором HOWO</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Экскаватор DOOSAN 190</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Водовоз MMC CANTER</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Локационная система SNS 7T</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Станок для сварки ПНД-труб</h3>
+            <a class="photo-link" href="images/welding.webp"><svg class="icon"><use href="#photo"/></svg>Открыть фото</a>
+          </article>
+          <article>
+            <h3>Электростанции</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Смеситель буровых растворов</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
+          <article>
+            <h3>Вспомогательное оборудование для ГНБ</h3>
+            <button type="button" class="photo-placeholder" disabled><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Загрузить фото</button>
+          </article>
       </div>
     </section>
     <section class="graphite" id="projects">
@@ -397,19 +429,14 @@
         <div class="filters" role="group" aria-label="Категории выполненных работ" hidden></div>
         <div class="cards projects">
           <article data-category="Водоснабжение">
-            <img class="media" src="images/bikin.jpg" width="1144" height="644" loading="lazy" alt="Буровая установка у железнодорожной магистрали в Бикине">
+            <img decoding="async" class="media" src="images/bikin.webp" srcset="images/bikin-small.webp 720w, images/bikin.webp 1144w" sizes="(max-width: 759px) 100vw, 65vw" width="1144" height="644" loading="lazy" alt="Буровая установка у железнодорожной магистрали в Бикине">
             <h3>Прокладка водопровода в Бикине</h3>
-            <dl class="hero-specs">
-              <div><dt>Длина перехода</dt><dd>243 м</dd></div>
-              <div><dt>Диаметр трубы</dt><dd>710 мм</dd></div>
-            </dl>
             <p class="project-story">Под главной магистралью Дальневосточной железной дороги (ДВЖД) у станции Бикин проложили основную линию городского водопровода.</p>
           </article>
           <article data-category="Кабельные линии">
-            <img class="media" src="images/artem.jpg" width="1078" height="682" loading="lazy" alt="Взлётная полоса в Артёме, под которой проложили футляр">
+            <img decoding="async" class="media" src="images/artem.webp" width="1078" height="682" loading="lazy" alt="Взлётная полоса в Артёме, под которой проложили футляр">
             <h3>Прокладка кабельного футляра в Артёме</h3>
-            <p>Диаметр 110 мм · Длина 365 м</p>
-            <p class="project-story">Под взлётной полосой в Артёме бестраншейным способом проложили футляр для кабельной линии. На пути бурения встретились бетонные конструкции и насыпной грунт крупной фракции.</p>
+            <p class="project-story">Под взлётной полосой в Артёме методом ГНБ проложили футляр для кабельной линии. На пути бурения встретились бетонные конструкции и насыпной грунт крупной фракции.</p>
           </article>
           <article data-category="Водоснабжение">
             <div class="media"><span><svg class="icon"><use href="#photo"/></svg>Загрузить фото</span></div>
@@ -431,7 +458,7 @@
     <section class="wrap ruled" id="steps">
       <h2>Этапы сотрудничества</h2>
       <ol class="steps">
-        <li><h3>Заявка</h3><p>Выберите услугу, укажите телефон и опишите задачу.</p></li>
+        <li><h3>Заявка</h3><p>Выберите необходимую услугу и свяжитесь с нами через удобный мессенджер</p></li>
         <li><h3>Расчёт</h3><p>Уточнить порядок расчёта стоимости</p></li>
         <li><h3>Проведение работ</h3><p>Уточнить этапы выполнения и сдачи работ</p></li>
       </ol>
@@ -440,11 +467,11 @@
       <div class="wrap section split">
         <h2>Частые вопросы</h2>
         <div class="questions">
-          <details><summary>Что такое ГНБ?</summary><p>Горизонтально-направленное бурение — способ проложить коммуникации под землёй без открытой траншеи по всей длине трассы. Например, так можно провести трубу под дорогой.</p></details>
-          <details><summary>Какие коммуникации прокладывает компания?</summary><p>Водопроводы, газопроводы, бытовую, ливневую и напорную канализацию, линии связи, телефонные линии и электрические кабели.</p></details>
-          <details><summary>Какие диаметры труб доступны?</summary><p>Прокладываем трубы диаметром от 32 до 900 мм. Материалы — ПНД, ВЧШГ и сталь.</p></details>
-          <details><summary>В каких регионах выполняются работы?</summary><p>Хабаровский край, Амурская область, Еврейская автономная область и Приморский край.</p></details>
-          <details><summary>Что необходимо указать в заявке?</summary><p>Укажите телефон и отметьте согласие на обработку персональных данных. Можно также выбрать услугу, указать имя, населённый пункт и описать задачу. В демо-режиме используйте тестовые данные.</p></details>
+          <details><summary>Что такое ГНБ?</summary><p>ГНБ — горизонтально-направленное бурение. Сначала бурят скважину по заданной траектории, затем расширяют её и протягивают трубу или защитный футляр.</p></details>
+          <details><summary>Какие коммуникации прокладывает компания?</summary><p>Водопроводы, газопроводы, бытовую, ливневую и напорную канализацию, оптоволоконные линии связи и электрические кабели.</p></details>
+          <details><summary>Какие диаметры труб доступны?</summary><p>Прокладываем трубы диаметром от 25 до 1200 мм. Материалы — ПНД, ВЧШГ и сталь.</p></details>
+          <details><summary>В каких регионах выполняются работы?</summary><p>Работаем во всех регионах Дальнего Востока, включая Хабаровский и Приморский края, Амурскую и Еврейскую автономную области.</p></details>
+          <details><summary>Что необходимо указать в заявке?</summary><p>Выберите услугу и укажите населённый пункт. При желании опишите задачу без персональных данных. Нажмите «Написать», выберите мессенджер и отправьте сообщение в чате.</p></details>
           <details><summary>Как рассчитывается стоимость?</summary><p>Цена уточняется. Порядок расчёта стоимости предстоит согласовать с компанией.</p></details>
           <details><summary>Можно ли арендовать спецтехнику?</summary><p>Да, компания сдаёт спецтехнику в аренду. Доступность конкретной машины и условия аренды нужно уточнить.</p></details>
         </div>
@@ -455,42 +482,27 @@
         <h2>Контакты</h2>
         <p class="location"><svg class="icon"><use href="#pin"/></svg>Хабаровск, ул. Юности, 17</p>
         <address>
-          <a class="contact" href="tel:+79142081222"><span><svg class="icon"><use href="#phone"/></svg>Телефон</span><strong data-tel>+7 (914) 208-12-22</strong></a>
-          <a class="contact" href="https://wa.me/79625851555" rel="noreferrer"><span><svg class="icon"><use href="#whatsapp"/></svg>WhatsApp</span><strong data-phone>+7 (962) 585-15-55</strong></a>
+          <a class="contact" href="tel:+79625851555"><span><svg class="icon"><use href="#phone"/></svg>Телефон</span><strong data-phone>+7 (962) 585-15-55</strong></a>
+          <div class="channels" data-channels>
+            <a data-chat="whatsapp" href="https://wa.me/79625851555" target="_blank" rel="noopener noreferrer"><img src="images/whatsapp.svg" width="28" height="28" alt="">WhatsApp</a>
+            <a data-chat="telegram" href="https://t.me/+79625851555" target="_blank" rel="noopener noreferrer"><img src="images/telegram.svg" width="28" height="28" alt="">Telegram</a>
+            <a data-chat="max" role="link" aria-disabled="true" title="Профиль MAX пока недоступен"><img src="images/max-colored.svg" width="28" height="28" alt="">MAX<small>Скоро</small></a>
+          </div>
+          <a class="contact" href="tel:+79142081222"><span><svg class="icon"><use href="#phone"/></svg>Дополнительный телефон</span><strong data-tel>+7 (914) 208-12-22</strong></a>
           <a class="contact" href="mailto:ges_gnb@mail.ru"><span><svg class="icon"><use href="#mail"/></svg>Электронная почта</span><strong data-email>ges_gnb@mail.ru</strong></a>
         </address>
-        <p class="blank">Уточнить график работы</p>
-        <p class="blank">Добавить реквизиты ООО «Гидроэнергосети»</p>
+        <div class="hours"><svg class="icon"><use href="#clock"/></svg><div>График работы<strong>Уточняется</strong></div></div>
       </div>
       <div class="request" id="inline-request">
         <h3>Оставить заявку</h3>
-        <p class="demo">Демо-режим. Заявка не отправляется. Используйте тестовые данные.</p>
-        <form autocomplete="off" novalidate hidden>
-          <div class="fields">
-            <label>Имя <span class="optional">(необязательно)</span><input type="text" name="name" maxlength="80" placeholder="Ваше имя"></label>
-            <div>
-              <label>Телефон <span aria-hidden="true">*</span>
-                <input name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required>
-              </label>
-              <p class="error" hidden></p>
-            </div>
-          </div>
-          <label>Услуга<select name="service"><option value="">Выберите услугу</option></select></label>
-          <label>Населённый пункт<input type="text" name="locality" maxlength="120" placeholder="Город или посёлок"></label>
-          <label>Комментарий<textarea name="comment" rows="3" maxlength="1000" placeholder="Расскажите о задаче"></textarea></label>
-          <div class="agreement">
-            <input type="checkbox" name="consent" required>
-            <div><label>Даю согласие на обработку персональных данных.</label> <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></div>
-          </div>
-          <p class="error" hidden></p>
-          <button type="submit" class="button">Оставить заявку<svg class="icon"><use href="#arrow"/></svg></button>
+        <form autocomplete="off" hidden>
+          <label>Услуга<select name="service" required><option value="">Выберите услугу</option></select></label>
+          <label>Населённый пункт<input type="text" name="locality" required pattern=".*\S.*" maxlength="120" placeholder="Город или посёлок"></label>
+          <label>Комментарий <span class="optional">(необязательно)</span><textarea name="comment" rows="3" maxlength="1000" placeholder="Расскажите о задаче"></textarea></label>
+          <p class="hint">Пожалуйста, не указывайте персональные данные</p>
+          <button type="submit" class="button" aria-haspopup="dialog">Написать<svg class="icon"><use href="#arrow"/></svg></button>
         </form>
-        <div class="result" tabindex="-1" hidden>
-          <h3>Заявка принята (демо)</h3>
-          <p>Поля заполнены верно. Данные не сохранены и не отправлены.</p>
-          <button class="jump" type="button">Заполнить ещё раз</button>
-        </div>
-        <noscript>Для проверки формы включите JavaScript.</noscript>
+        <noscript>Для подготовки сообщения включите JavaScript или воспользуйтесь ссылками в контактах.</noscript>
       </div>
     </section>
   </main>
@@ -498,8 +510,15 @@
     <div class="wrap footer">
       <a class="brand" href="#top"><img src="images/mark.svg" width="42" height="38" alt="">Гидроэнергосети</a>
       <a href="privacy.html">Политика конфиденциальности</a>
-      <span>Демо-макет</span>
       <a class="square up" href="#top" aria-label="Наверх"><svg class="icon"><use href="#down"/></svg></a>
+    </div>
+    <div class="wrap company">
+      <div>
+        <strong>ООО «ГИДРОЭНЕРГОСЕТИ»</strong>
+        <ul><li>ИНН: 2700043490</li><li>КПП: 270001001</li><li>ОГРН: 1242700020287</li></ul>
+      </div>
+      <p><strong>Юридический адрес:</strong>680045, Хабаровский край, г. Хабаровск, ул. Юности, д. 17.</p>
+      <p>© <span id="year">2026</span> ООО «ГИДРОЭНЕРГОСЕТИ». Все права защищены.</p>
     </div>
   </footer>
   <div class="quick" hidden>
@@ -507,11 +526,21 @@
       <svg class="icon"><use href="#plane"/></svg>
     </button>
     <div id="quick-menu" inert>
-      <a class="quick-wa" rel="noreferrer"><svg class="icon"><use href="#whatsapp"/></svg>Написать в WhatsApp</a>
-      <button type="button" data-request><svg class="icon"><use href="#mail"/></svg>Оставить заявку</button>
-      <a class="quick-phone"><svg class="icon"><use href="#phone"/></svg>Позвонить</a>
+      <a class="quick-phone" href="tel:+79625851555"><svg class="icon"><use href="#phone"/></svg>Позвонить</a>
     </div>
   </div>
+  <dialog id="messengers" aria-labelledby="messenger-title" aria-describedby="messenger-info">
+    <button class="square close" data-close aria-label="Закрыть выбор мессенджера"></button>
+    <h2 id="messenger-title">Выберите мессенджер</h2>
+    <p id="messenger-info">Передадим текст в выбранный мессенджер. Отправьте сообщение сами в чате.</p>
+    <div class="choices"></div>
+    <button type="button" class="jump copy">Скопировать текст заявки</button>
+    <p role="status"></p>
+    <textarea readonly aria-label="Текст для копирования" rows="5" hidden></textarea>
+  </dialog>
+  <dialog id="equipment-photo" aria-label="Фото оборудования">
+    <button class="square close" data-close aria-label="Закрыть фото"></button>
+  </dialog>
   <dialog id="project-detail" aria-labelledby="project-title">
     <button class="square close" data-close aria-label="Закрыть проект"></button>
     <div class="project-body"></div>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Индексация тестовых страниц отключена в HTML. Sitemap добавляет prepare.mjs.

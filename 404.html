@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Страница сайта «Гидроэнергосети» не найдена. Вернитесь на главную страницу.">
+  <title>Страница не найдена — Гидроэнергосети</title>
+  <script>
+    // При внутренней выдаче 404 в адресной строке остаётся запрошенный путь.
+    if (location.protocol !== 'file:') {
+      const base = document.createElement('base');
+      const repo = location.pathname.split('/')[1];
+      base.href = location.hostname.endsWith('.github.io') && repo
+        ? location.origin + '/' + repo + '/'
+        : location.origin + '/';
+      document.head.append(base);
+    }
+  </script>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body class="missing">
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/mark.svg" width="46" height="41" alt="">ГидроЭнергоСети</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p aria-hidden="true">404</p>
+    <h1>Страница не найдена</h1>
+    <a class="button" href="index.html">Вернуться на главную<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </main>
+</body>
+</html>
