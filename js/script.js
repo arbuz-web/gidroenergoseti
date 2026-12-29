@@ -221,7 +221,7 @@ function initChannels() {
     }
     panel.append(link.cloneNode(true));
     const choice = link.cloneNode(true);
-    if (key === 'max') choice.querySelector('img').src = 'images/max-white.svg';
+    if (key === 'max') choice.querySelector('img').src = 'images/max-white.png';
     choices.append(choice);
   }
 }
