@@ -7,7 +7,7 @@ const chatNumber = WA_PHONE.replace(/\D/g, '');
 const SOCIAL_LINKS = {
   whatsapp: 'https://wa.me/' + chatNumber,
   telegram: 'https://t.me/+' + chatNumber,
-  max: '' // Только подтверждённая HTTPS-ссылка на профиль компании в MAX.
+  max: 'https://max.ru/u/f9LHodD0cOKEBzz6C3xd8ErOWElI-_iTOAp9OxP7Lkzo3RKFFa7arwBZxZg'
 };
 // Читаем названия из разметки, чтобы карточки были доступны и без JavaScript.
 const SERVICES = Array.from(document.querySelectorAll('.tile'), card => ({
