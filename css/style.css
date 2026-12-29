@@ -283,7 +283,8 @@ form .button { margin-top: 24px; width: 100% }
 .up .icon { transform: rotate(180deg) }
 .quick { position: fixed; z-index: 7; right: max(1vw,env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)) }
 .quick-toggle { display: grid; place-items: center; width: clamp(52px,4.2vw,66px); aspect-ratio: 1; background: var(--red); color: white; border-radius: 50%; box-shadow: 0 4px 18px #10192636; transition: transform .24s }
-.quick-toggle svg { width: 47%; height: auto; margin: 0 4% 0 0 }
+.quick.obstructed { visibility: hidden }
+.quick-toggle svg { width: 47%; height: auto }
 .quick-toggle[aria-expanded="true"] svg { display: none }
 .quick-toggle[aria-expanded="true"]::before { content: ''; width: 24px; height: 24px; background: linear-gradient(white,white) center/100% 2px no-repeat,linear-gradient(white,white) center/2px 100% no-repeat; transform: rotate(45deg) }
 #quick-menu { position: absolute; bottom: calc(100% + 14px); right: 0; width: min(226px,calc(100vw - 32px)); border-radius: var(--corner); box-shadow: var(--shadow); background: white; padding: 6px 16px; max-height: calc(100svh - 110px - var(--bar) - env(safe-area-inset-bottom)); overflow-y: auto; transition: transform .22s,opacity .22s }

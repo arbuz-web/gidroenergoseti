@@ -322,7 +322,7 @@ function initSlider() {
     progress?.cancel();
     toggle.setAttribute('aria-label', running ? 'Остановить автопрокрутку' : 'Включить автопрокрутку');
     toggle.querySelector('use').setAttribute('href', running ? '#pause' : '#play');
-    const active = running && visible && !document.hidden && !document.querySelector('dialog[open]');
+    const active = !loadingPhoto && running && visible && !document.hidden && !document.querySelector('dialog[open]');
     if (!reducedMotion.matches && indicators[index].animate) {
       progress = indicators[index].querySelector('i').animate(
         [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
@@ -333,15 +333,43 @@ function initSlider() {
     }
     if (active) {
       started = performance.now();
-      timer = setTimeout(() => select(index + 1, false), Math.max(0, duration - elapsed));
+      timer = setTimeout(() => select(requested + 1, false), Math.max(0, duration - elapsed));
     }
   }
 
-  function select(next, manual = true) {
+  // Подгружаем соседний кадр, пока виден текущий.
+  function loadPhoto(photo) {
+    if (photo.hasAttribute('src')) return;
+    if (photo.dataset.srcset) photo.srcset = photo.dataset.srcset;
+    photo.src = photo.dataset.src;
+  }
+  let loadingPhoto = false;
+  let requested = 0;
+  let revision = 0;
+  async function select(next, manual = true) {
+    const ticket = ++revision;
+    loadingPhoto = true;
     clearTimeout(timer);
     timer = undefined;
+    requested = (next + slides.length) % slides.length;
+    const photo = photos[requested];
+    loadPhoto(photo);
+    try {
+      await photo.decode();
+    } catch {
+      if (ticket === revision) {
+        loadingPhoto = false;
+        requested = index;
+        elapsed = 0;
+        sync();
+      }
+      return;
+    }
+    if (ticket !== revision) return;
+    loadingPhoto = false;
     elapsed = 0;
-    index = (next + slides.length) % slides.length;
+    index = requested;
+    loadPhoto(photos[(index + 1) % photos.length]);
     slides.forEach((slide, i) => {
       const current = i === index;
       slide.classList.toggle('current', current);
@@ -358,17 +386,19 @@ function initSlider() {
     sync();
   }
 
+  if (photos[0].complete) loadPhoto(photos[1]);
+  else photos[0].addEventListener('load', () => loadPhoto(photos[1]), { once: true });
   hero.querySelector('.slider-controls').hidden = false;
   indicators.forEach((item, i) => item.addEventListener('click', () => select(i)));
-  hero.querySelector('.prev').addEventListener('click', () => select(index - 1));
-  hero.querySelector('.next').addEventListener('click', () => select(index + 1));
+  hero.querySelector('.prev').addEventListener('click', () => select(requested - 1));
+  hero.querySelector('.next').addEventListener('click', () => select(requested + 1));
   toggle.addEventListener('click', () => {
     running = !running;
     sync();
   });
   hero.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') select(index - 1);
-    if (event.key === 'ArrowRight') select(index + 1);
+    if (event.key === 'ArrowLeft') select(requested - 1);
+    if (event.key === 'ArrowRight') select(requested + 1);
   });
   let origin;
   hero.addEventListener('touchstart', event => {
@@ -378,7 +408,7 @@ function initSlider() {
     if (!origin) return;
     const dx = event.changedTouches[0].clientX - origin.clientX;
     const dy = event.changedTouches[0].clientY - origin.clientY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select(index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select(requested + (dx < 0 ? 1 : -1));
     origin = null;
   }, { passive: true });
   hero.addEventListener('touchcancel', () => origin = null, { passive: true });
@@ -405,6 +435,27 @@ function initContactMenu() {
   const panel = quick.querySelector('#quick-menu');
   quick.querySelector('.quick-phone').href = 'tel:+' + chatNumber;
   quick.hidden = false;
+  // Проверяем только элементы в зоне кнопки, один раз за кадр.
+  let frame;
+  function checkOverlap() {
+    frame = null;
+    const box = trigger.getBoundingClientRect();
+    const blocked = phoneLayout.matches && panel.inert &&
+      [...document.querySelectorAll('main :is(a,button,summary,input,textarea,select,label), footer a')]
+        .some(item => {
+          const rect = item.getBoundingClientRect();
+          return rect.width && rect.right > box.left && rect.left < box.right &&
+            rect.bottom > box.top && rect.top < box.bottom;
+        });
+    quick.classList.toggle('obstructed', blocked);
+  }
+  function scheduleCheck() {
+    if (!frame) frame = requestAnimationFrame(checkOverlap);
+  }
+  window.addEventListener('scroll', scheduleCheck, { passive: true });
+  window.addEventListener('resize', scheduleCheck);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleCheck).observe(document.body);
+  scheduleCheck();
   // Если мобильное меню попадает на кнопку или поле, оставляем элемент над ним.
   function makeRoomForPanel() {
     if (!window.matchMedia('(max-width: 759px)').matches) return;
@@ -427,6 +478,7 @@ function initContactMenu() {
     trigger.setAttribute('aria-expanded', String(open));
     trigger.setAttribute('aria-label', open ? 'Закрыть способы связи' : 'Способы связи');
     panel.inert = !open;
+    scheduleCheck();
   }
   trigger.addEventListener('click', () => expand(panel.inert));
   function closeOnScroll() {
@@ -517,9 +569,7 @@ function syncPhoneLayout() {
 syncPhoneLayout();
 window.addEventListener('resize', syncPhoneLayout, { passive: true });
 const phoneLayout = window.matchMedia('(max-width: 759px), (max-width: 1050px) and (pointer: coarse)');
-if (phoneLayout.matches) {
-  document.querySelectorAll('img[loading="lazy"]').forEach(image => image.loading = 'eager');
-}
+
 
 initSlider();
 initContactMenu();

@@ -34,8 +34,8 @@
   </script>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <script defer src="js/script.js?v=5"></script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script defer src="js/script.js?v=6"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -79,7 +79,7 @@
     </symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8z" fill="currentColor"/></symbol>
-    <symbol id="plane" viewBox="0 0 24 24"><path d="M2 10.2 22 2l-5.8 20-5.4-7.5L22 2 7.4 12.6 2 10.2Z" fill="currentColor" stroke-width="1.2"/><path d="m8 14 .7 5 2.3-2.7" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-8l-6 4v-4.5A4 4 0 0 1 2 14V7a4 4 0 0 1 4-4Z M7 9h10 M7 13h6"/></symbol>
     <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
     <defs>
       <pattern id="soil" width="36" height="21" patternUnits="userSpaceOnUse">
@@ -144,9 +144,9 @@
     <section class="hero" aria-roledescription="карусель" aria-label="ГидроЭнергоСети">
       <div class="backdrops" aria-hidden="true">
         <img class="current" src="images/bikin.webp" srcset="images/bikin-small.webp 720w, images/bikin.webp 1144w" sizes="(max-width: 759px) 100vw, 65vw" width="1144" height="644" alt="" fetchpriority="high">
-        <img decoding="async" src="images/equipment.webp" width="1033" height="981" alt="" fetchpriority="low">
-        <img decoding="async" src="images/rig.webp" srcset="images/rig-small.webp 720w, images/rig.webp 1600w" sizes="(max-width: 759px) 100vw, 65vw" width="1600" height="678" alt="" fetchpriority="low">
-        <img decoding="async" src="images/river.webp" width="819" height="461" alt="" fetchpriority="low">
+        <img decoding="async" data-src="images/equipment.webp" width="1033" height="981" alt="" fetchpriority="low">
+        <img decoding="async" data-src="images/rig.webp" data-srcset="images/rig-small.webp 720w, images/rig.webp 1600w" sizes="(max-width: 759px) 100vw, 65vw" width="1600" height="678" alt="" fetchpriority="low">
+        <img decoding="async" data-src="images/river.webp" width="819" height="461" alt="" fetchpriority="low">
       </div>
       <div class="wrap hero-layout">
         <div class="slides">
@@ -235,7 +235,7 @@
       <div class="wrap section">
       <h2>Преимущества</h2>
       <div class="benefits">
-        <article><h3>Весь Дальний Восток</h3><p>Работаем в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях, а также во всех остальных регионах Дальнего Востока.</p></article>
+        <article><h3>Работаем по всему Дальнему Востоку</h3><p>В том числе в Хабаровском и Приморском краях, Амурской и Еврейской автономной областях.</p></article>
         <article><h3>Трубы от 25 до 1200 мм</h3><p>Работаем с трубами из ПНД, высокопрочного чугуна и стали.</p></article>
         <article><h3>Оборудование для ГНБ</h3><p>В распоряжении компании есть буровые установки, локационная система и вспомогательная техника.</p></article>
         <article><h3>Сложные условия</h3><p>Есть опыт бурения в сложных инженерно-геологических условиях и на тесных городских площадках.</p></article>
@@ -458,9 +458,9 @@
     <section class="wrap ruled" id="steps">
       <h2>Этапы сотрудничества</h2>
       <ol class="steps">
-        <li><h3>Заявка</h3><p>Выберите необходимую услугу и свяжитесь с нами через удобный мессенджер</p></li>
-        <li><h3>Расчёт</h3><p>Уточнить порядок расчёта стоимости</p></li>
-        <li><h3>Проведение работ</h3><p>Уточнить этапы выполнения и сдачи работ</p></li>
+        <li><h3>Заявка</h3><p>Выберите необходимую услугу и свяжитесь с нами через удобный мессенджер.</p></li>
+        <li><h3>Расчёт</h3><p>Узнайте стоимость работ по вашему объекту.</p></li>
+        <li><h3>Проведение работ</h3><p>Обсудите с нами порядок выполнения и сдачи работ.</p></li>
       </ol>
     </section>
     <section class="pale" id="faq">
@@ -472,7 +472,7 @@
           <details><summary>Какие диаметры труб доступны?</summary><p>Прокладываем трубы диаметром от 25 до 1200 мм. Материалы — ПНД, ВЧШГ и сталь.</p></details>
           <details><summary>В каких регионах выполняются работы?</summary><p>Работаем во всех регионах Дальнего Востока, включая Хабаровский и Приморский края, Амурскую и Еврейскую автономную области.</p></details>
           <details><summary>Что необходимо указать в заявке?</summary><p>Выберите услугу и укажите населённый пункт. При желании опишите задачу без персональных данных. Нажмите «Написать», выберите мессенджер и отправьте сообщение в чате.</p></details>
-          <details><summary>Как рассчитывается стоимость?</summary><p>Цена уточняется. Порядок расчёта стоимости предстоит согласовать с компанией.</p></details>
+          <details><summary>Как узнать стоимость работ?</summary><p>Позвоните нам или напишите в мессенджер. Укажите услугу и населённый пункт.</p></details>
           <details><summary>Можно ли арендовать спецтехнику?</summary><p>Да, компания сдаёт спецтехнику в аренду. Доступность конкретной машины и условия аренды нужно уточнить.</p></details>
         </div>
       </div>
@@ -523,7 +523,7 @@
   </footer>
   <div class="quick" hidden>
     <button class="quick-toggle" type="button" aria-label="Способы связи" aria-controls="quick-menu" aria-expanded="false">
-      <svg class="icon"><use href="#plane"/></svg>
+      <svg class="icon"><use href="#chat"/></svg>
     </button>
     <div id="quick-menu" inert>
       <a class="quick-phone" href="tel:+79625851555"><svg class="icon"><use href="#phone"/></svg>Позвонить</a>
