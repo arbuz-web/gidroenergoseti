@@ -201,7 +201,16 @@ document.querySelectorAll('[data-request]').forEach(link => {
 
 const chooser = document.querySelector('#messengers');
 const choices = chooser.querySelector('.choices');
-const copyStatus = chooser.querySelector('[role="status"]');
+const feedback = chooser.querySelector('.copy-feedback');
+const copyStatus = feedback.querySelector('.copy-hint');
+let copyTimer;
+let copyAttempt = 0;
+let copyHint = '';
+
+function hideCopyNotice() {
+  clearTimeout(copyTimer);
+  feedback.classList.remove('copied');
+}
 const manualCopy = chooser.querySelector('textarea');
 let draft = '';
 
@@ -228,14 +237,20 @@ function initChannels() {
 
 // При запрете доступа к буферу оставляем текст доступным для ручного выделения.
 async function copyDraft() {
+  const attempt = ++copyAttempt;
   const message = draft;
   if (!message) return;
   try {
     await navigator.clipboard.writeText(message);
-    if (draft !== message) return;
-    copyStatus.textContent = 'Текст скопирован. Вставьте его в чат и отправьте.';
+    if (attempt !== copyAttempt) return;
+    manualCopy.hidden = true;
+    copyStatus.textContent = copyHint;
+    clearTimeout(copyTimer);
+    feedback.classList.add('copied');
+    copyTimer = setTimeout(hideCopyNotice, 4000);
   } catch {
-    if (draft !== message) return;
+    if (attempt !== copyAttempt) return;
+    hideCopyNotice();
     copyStatus.textContent = 'Браузер не разрешил копирование. Скопируйте текст ниже и вставьте в чат.';
     manualCopy.value = message;
     manualCopy.hidden = false;
@@ -261,16 +276,19 @@ function chooseMessenger(form) {
     const base = SOCIAL_LINKS[key];
     const copy = key === 'max' || longMessage;
     link.href = copy ? base : base + query;
-    link.onclick = copy ? copyDraft : null;
+    link.onclick = copyDraft;
   }
-  copyStatus.textContent = longMessage
+  copyHint = longMessage
     ? 'Для длинной заявки скопируем текст при выборе мессенджера. Вставьте его в чат.'
     : 'Если чат откроется без текста, вернитесь сюда и скопируйте заявку.';
+  copyStatus.textContent = copyHint;
   chooser.showModal();
 }
 
 chooser.querySelector('.copy').addEventListener('click', copyDraft);
 chooser.addEventListener('close', () => {
+  ++copyAttempt;
+  hideCopyNotice();
   draft = '';
   manualCopy.value = '';
   manualCopy.hidden = true;

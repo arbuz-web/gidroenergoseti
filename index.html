@@ -34,8 +34,8 @@
   </script>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <script defer src="js/script.js?v=8"></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script defer src="js/script.js?v=9"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -535,7 +535,13 @@
     <p id="messenger-info">Передадим текст в выбранный мессенджер. Отправьте сообщение сами в чате.</p>
     <div class="choices"></div>
     <button type="button" class="jump copy">Скопировать текст заявки</button>
-    <p role="status"></p>
+    <div class="copy-feedback" role="status" aria-atomic="true">
+      <p class="copy-hint"></p>
+      <div class="copy-success">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="m7 12 3.5 3.5L17 9" stroke="white" stroke-width="2.3"/></svg>
+        <div><strong>Заявка скопирована</strong>Вставьте сообщение в чат и отправьте его</div>
+      </div>
+    </div>
     <textarea readonly aria-label="Текст для копирования" rows="5" hidden></textarea>
   </dialog>
   <dialog id="equipment-photo" aria-label="Фото оборудования">
